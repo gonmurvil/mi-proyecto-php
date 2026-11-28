@@ -1,26 +1,21 @@
 @extends('landing.layouts.landing')
-@section('title', 'Servicios')
 
-@section('header')
-    <h1>Servicios</h1>
-@endsection
+@section('title', 'Services')
+
 @section('content')
-    @component('components.card')
-        @slot('title', 'Servicio 1');
-        @slot('content')
-            <p>Descripción breve del servicio 1.</p>
-        @endslot
-    @endcomponent
-    @component('components.card')
-        @slot('title', 'Servicio 2');
-        @slot('content')
-            <p>Descripción breve del servicio 2.</p>
-        @endslot
-    @endcomponent
-    @component('components.card')
-        @slot('title', 'Servicio 3');
-        @slot('content')
-            <p>Descripción breve del servicio 3.</p>
-        @endslot
-    @endcomponent
+    <h1>Servicios</h1>
+
+    <div class="cards">
+        <x-card image="paris.png" title="París" price="799" days="5">
+            La ciudad del amor, con la Torre Eiffel y el Louvre.
+        </x-card>
+
+        <x-card image="roma.png" title="Roma" price="699" days="4">
+            Historia viva: el Coliseo, el Vaticano y la Fontana de Trevi.
+        </x-card>
+
+        <x-card image="lisboa.png" title="Lisboa" price="549" days="4">
+            Tranvías, miradores y buena gastronomía junto al Tajo.
+        </x-card>
+    </div>
 @endsection

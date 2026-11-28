@@ -1,9 +1,8 @@
 @extends('landing.layouts.landing')
-@section('title', 'Inicio')
-@section('header')
-    <h1>Bienvenido a nuestra web</h1>
-@endsection
-@section('content')
-    <p>Esta es la página de inicio.</p>
-@endsection
 
+@section('title', 'Home')
+
+@section('content')
+    <h1>Viajes Gonzalo Murciano</h1>
+    <img class="portada" src="{{ asset('assets/images/vlc.png') }}" alt="Vista de una ciudad europea">
+@endsection
