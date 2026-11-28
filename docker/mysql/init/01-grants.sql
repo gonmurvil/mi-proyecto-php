@@ -1,0 +1,3 @@
+-- En MySQL 8 ya no existe "GRANT ... IDENTIFIED BY"; el usuario lo crea MYSQL_USER
+GRANT ALL PRIVILEGES ON *.* TO 'alumno'@'%' WITH GRANT OPTION;
+FLUSH PRIVILEGES;

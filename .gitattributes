@@ -9,3 +9,7 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+
+# Scripts de Windows: deben conservar CRLF aunque el resto use LF
+*.bat text eol=crlf
+*.ps1 text eol=crlf
