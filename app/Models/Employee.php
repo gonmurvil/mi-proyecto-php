@@ -6,13 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 class Employee extends Model
 {
     protected $table = 'employees';
-
     protected $primaryKey = 'emp_id';
-
     public $incrementing = false;
-
     protected $keyType = 'int';
-
     protected $fillable = [
         'emp_id',
         'emp_firstname',
