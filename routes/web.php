@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Models\Note;
 use App\Models\Employee;
+use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RecursoController;
 
@@ -37,6 +38,12 @@ Route::get('/crear-empleado', function () {
 Route::get('/', [UserController::class, 'index'])->name('user.index');
 Route::get('/create', [UserController::class, 'create'])->name('user.create');
 Route::get('/filter', [UserController::class, 'filter'])->name('user.filter');
+
+Route::get('/employees', [EmployeeController::class,'index'])->name('employee.index');
+Route::get('/employees/by-id', [EmployeeController::class, 'byId']);
+Route::get('/employees/by-lastname', [EmployeeController::class, 'byLastName']);
+Route::get('/employees/filter-letter', [EmployeeController::class, 'lastNameStartsWith']);
+Route::get('/employees/filter-year', [EmployeeController::class, 'bornIn']);
 
 Route::get('/recursos', [RecursoController::class, 'index'])->name('recursos.index');
 Route::get('/recursos/create/{id}', [
