@@ -13,27 +13,32 @@ class EmployeeController extends Controller
     }
 
     public function byId(){
-        return Employee::orderBy('emp_id', 'asc')->get();
+        $employees = Employee::orderBy('emp_id', 'asc')->get();
+        return view('employees.index', compact('employees'));
     }
 
     public function byLastName(){
-        return Employee::orderBy('emp_lastname', 'asc')
+         $employees = Employee::orderBy('emp_lastname', 'asc')
             ->orderBy('emp_firstname', 'asc')
             ->get();
+
+        return view('employees.index', compact('employees'));
     }
 
     public function lastNameStartsWith(){
-        return Employee::where('emp_lastname', 'like', 'A%')
+        $employees = Employee::where('emp_lastname', 'like', 'A%')
             ->orderBy('emp_lastname', 'asc')
             ->orderBy('emp_firstname', 'asc')
             ->get();
+        return view('employees.index', compact('employees'));
     }
 
     public function bornIn(){
-        return Employee::whereYear('emp_birth_date', 1990)
+        $employees = Employee::whereYear('emp_birth_date', 1980)
             ->orderBy('emp_lastname', 'asc')
             ->orderBy('emp_firstname', 'asc')
             ->get();
+        return view('employees.index', compact('employees'));
     }
 
 }

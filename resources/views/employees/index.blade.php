@@ -7,11 +7,12 @@
 </head>
 <body>
 	<h1>listado de empleados de Gonzalo Murciano</h1>
+	<p>Total de registros: {{ $employees->count() }}</p>
 
 	@if ($employees->isEmpty())
 		<p>No hay empleados que cumplan el criterio.</p>
 	@else
-        <table>
+        <table border="1">
             <thead>
                 <tr>
                     <th>ID</th>
