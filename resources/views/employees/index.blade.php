@@ -27,7 +27,7 @@
                     <tr>
                         <td>{{ $employee->emp_id }}</td>
                         <td>{{ $employee->emp_firstname }}</td>
-                        <td>{{  $employee->emp_lastname }}</td>
+                        <td>{{ $employee->emp_lastname }}</td>
                         <td>{{ Illuminate\Support\Carbon::parse($employee->emp_birth_date)->age }}</td>
                         <td>{{ Illuminate\Support\Carbon::parse($employee->emp_hire_date)->format('Y-m-d') }}</td>
                     </tr>

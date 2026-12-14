@@ -6,6 +6,7 @@ use App\Models\Employee;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RecursoController;
+use App\Http\Controllers\NoteController;
 
 
 Route::view('/', 'landing.index')->name('home');
@@ -56,4 +57,19 @@ Route::get('/usersWithResources', [
     'usersWithResources'
 ])->name('users.withResources');
 
+Route::get('/usuario/{id}/nota/{nota_id}', function ($id, $nota_id) {
+    return "Usuario $id - Nota $nota_id";
+});
+Route::get('/note/{id}', [NoteController::class, 'show'])->name('note.show');
+Route::get('/nota/nueva', function () {
+    return 'Crear nueva nota'; });
+Route::get('/nota/{id}', function ($id) {
+    return "Nota ID: $id"; });
+Route::get('/note', [NoteController::class, 'index'])->name('note.index');
+Route::get('/note/create', [NoteController::class, 'create'])->name('note.create');
 
+
+
+Route::get('/saludo/{nombre?}', function ($nombre = 'Invitado') {
+    return "Hola, $nombre";
+});
