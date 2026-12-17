@@ -7,11 +7,12 @@ use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RecursoController;
 use App\Http\Controllers\NoteController;
+use App\Http\Controllers\ProductController;
 
 
-Route::view('/', 'landing.index')->name('home');
-Route::view('/contact', 'landing.contact')->name('contact');
-Route::view('/services', 'landing.services')->name('services');
+Route::view('/agencia', 'landing.index')->name('home');
+Route::view('/agencia/contact', 'landing.contact')->name('contact');
+Route::view('/agencia/services', 'landing.services')->name('services');
 
 Route::get('/eliminar-nota', function () {
     $note = Note::first(); // Suponiendo que es la primera nota creada
@@ -60,14 +61,17 @@ Route::get('/usersWithResources', [
 Route::get('/usuario/{id}/nota/{nota_id}', function ($id, $nota_id) {
     return "Usuario $id - Nota $nota_id";
 });
-Route::get('/note/{id}', [NoteController::class, 'show'])->name('note.show');
 Route::get('/nota/nueva', function () {
     return 'Crear nueva nota'; });
-Route::get('/nota/{id}', function ($id) {
-    return "Nota ID: $id"; });
 Route::get('/note', [NoteController::class, 'index'])->name('note.index');
 Route::get('/note/create', [NoteController::class, 'create'])->name('note.create');
+Route::post('/note/store', [NoteController::class, 'store'])->name('note.store');
+Route::put('/note/update/{note}', [NoteController::class, 'update'])->name('note.update');
+Route::get('/note/edit/{note}', [NoteController::class, 'edit'])->name('note.edit');
+Route::delete('/note/destroy/{note}', [NoteController::class, 'destroy'])->name('note.destroy');
+Route::get('/note/show/{id}', [NoteController::class, 'show'])->name('note.show');
 
+Route::resource('products', ProductController::class);
 
 
 Route::get('/saludo/{nombre?}', function ($nombre = 'Invitado') {
